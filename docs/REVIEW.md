@@ -4,7 +4,7 @@ This review covers the code smells, bugs and missing features found while buildi
 handled, and what is still open. It started with v1 and has been updated through v2 Run 3, Spring Boot 4.1, H2
 2.4.240, automatic backups (F-25) and server mode (F-26).
 
-- **Last updated:** 2026-11-30
+- **Last updated:** 2026-12-07
 - **Starting point:** `develop` at `94aa41a` (merge of PR #5, `order-orderitem-fix`); current as of `e19b768` (merge of PR #19)
 - **Scope:** the Spring Boot backend, its tests, the docs, and the Tauri desktop UI in `desktop/`
 
@@ -198,6 +198,9 @@ gets its own pull request) and springdoc 3.2.1, which builds on Boot 4.2.
 **Dependency check, 2026-11-30:** Gradle 9.9.2 to **9.9.3**, `@tauri-apps/cli` 2.13.0, and `cargo update`: `tauri`
 2.13.0 and `tauri-build` 2.8.0, which drop about 35 crates from `Cargo.lock` (the `html5ever`/`selectors` stack and
 duplicate `toml`, `syn` and `phf` versions). Spring Boot stays on 4.1.3; 4.2.0 waits for a decision (see above).
+
+**Dependency check, 2026-12-07:** no new releases of Spring Boot (4.1.x), Gradle, springdoc, the Tauri CLI or `tauri`.
+`cargo update` picked up `serde_json` 1.0.157, `webkit2gtk` 3.1.0 and other patch releases.
 
 **Was:** `build.gradle` used Spring Boot 3.3.5, out of open-source support since June 2025.
 
